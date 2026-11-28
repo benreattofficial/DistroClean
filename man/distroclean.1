@@ -1,0 +1,47 @@
+.TH DISTROCLEAN 1 "November 2026" "DistroClean 1.1.0" "User Commands"
+.SH NAME
+distroclean \- Universal and safe Linux system cleaner & maintenance tool
+.SH SYNOPSIS
+.B distroclean
+[\fIOPTIONS\fR]
+.SH DESCRIPTION
+.B DistroClean
+is a zero-dependency, cross-distribution Linux maintenance tool designed to clean system caches, user caches, old system logs, unused package archives, and developer runtime leftovers across Arch, Debian, Ubuntu, Fedora, openSUSE, Alpine, Void, and other Linux distributions.
+.SH OPTIONS
+.TP
+.BR \-\-scan
+Scan the system and estimate the reclaimable disk space without making any changes (default).
+.TP
+.BR \-\-clean
+Perform the cleaning process. Asks for user confirmation unless \fB\-y\fR is specified.
+.TP
+.BR \-i ", " \-\-interactive
+Interactively select which items to clean by their numeric identifiers.
+.TP
+.BR \-y ", " \-\-yes
+Execute cleaning non-interactively without prompting for confirmation.
+.TP
+.BR \-\-json
+Output scan results in machine-readable JSON format for scripts, cron jobs, and monitoring dashboards.
+.TP
+.BR \-\-only\-user
+Filter and clean only user-level caches (does not require root/sudo).
+.TP
+.BR \-\-only\-pkg
+Filter and clean only distribution package manager caches.
+.TP
+.BR \-\-include\-browsers
+Include browser caches (Chrome, Chromium, Firefox, Brave). Logins and cookies are preserved.
+.TP
+.BR \-\-include\-devtools
+Include developer caches (Pip, NPM, Cargo, Go build caches).
+.TP
+.BR \-\-include\-containers
+Include container leftovers (Docker / Podman unused system prunes).
+.TP
+.BR \-h ", " \-\-help
+Show the help message and exit.
+.SH AUTHORS
+Written for the global Linux open source community.
+.SH "REPORTING BUGS"
+Report bugs to the project's GitHub repository.

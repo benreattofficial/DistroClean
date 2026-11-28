@@ -1,0 +1,22 @@
+#compdef distroclean distroclean.py
+
+_distroclean() {
+    local -a opts
+    opts=(
+        '--scan[Yalnızca sistemi tara ve kurtarılabilecek alanı raporla]'
+        '--clean[Temizlik işlemini gerçekleştir]'
+        '(-i --interactive)'{-i,--interactive}'[Temizlenecek maddeleri interaktif seç]'
+        '(-y --yes)'{-y,--yes}'[Onay sormadan temizle]'
+        '--json[Çıktıyı JSON formatında ver]'
+        '--only-user[Sadece kullanıcı düzeyindeki önbellekleri filtrele]'
+        '--only-pkg[Sadece paket yöneticisi önbelleğini filtrele]'
+        '--include-browsers[Tarayıcı önbelleklerini dahil et]'
+        '--include-devtools[Geliştirici önbelleklerini (Pip, NPM, Cargo, Go) dahil et]'
+        '--include-containers[Docker / Podman sistem kalıntılarını dahil et]'
+        '--version[Sürüm bilgisini göster]'
+        '(-h --help)'{-h,--help}'[Yardım mesajını göster]'
+    )
+    _arguments -s $opts
+}
+
+_distroclean "$@"
